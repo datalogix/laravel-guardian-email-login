@@ -1,0 +1,17 @@
+{
+    "Hello!": "Olá!",
+    "Sign in": "Entrar",
+    "Sign in with a link": "Entrar com um link",
+    "We will e-mail you a link that signs you in, no password needed.": "Enviaremos por e-mail um link que faz você entrar, sem precisar de senha.",
+    "Send sign-in link": "Enviar link de acesso",
+    "Sign in with password": "Entrar com senha",
+    "E-mail me a sign-in link": "Receber um link de acesso por e-mail",
+    "If an account exists for that login, we have emailed a sign-in link.": "Se existir uma conta com esse login, enviamos um link de acesso por e-mail.",
+    "This sign-in link is invalid, expired or was already used. Ask for another one.": "Este link de acesso é inválido, expirou ou já foi usado. Peça outro.",
+    "Your sign-in link": "Seu link de acesso",
+    "Click the button below to sign in to your account.": "Clique no botão abaixo para entrar na sua conta.",
+    "This link expires in :count minutes and works only once.": "Este link expira em :count minutos e funciona uma única vez.",
+    "If you didn't ask for it, no action is needed: nobody can sign in without this e-mail.": "Se você não pediu, nada precisa ser feito: ninguém consegue entrar sem este e-mail.",
+    "Signed in with a link sent by e-mail": "Entrou com um link enviado por e-mail",
+    "Sign in as :email?": "Entrar como :email?"
+}
