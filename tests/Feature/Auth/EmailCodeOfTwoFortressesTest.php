@@ -31,4 +31,4 @@ test('a code pending in one fortress is not seen by another', function () {
     $this->get('/admin/login/email')->assertOk()->assertSee('request code');
     $this->get('/login/email')->assertOk()->assertSee('code code');
     expect($codes->isPending(Guardian::getFortress('default')))->toBeTrue();
-});
+})->group('livewire');

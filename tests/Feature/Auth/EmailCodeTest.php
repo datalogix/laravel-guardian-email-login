@@ -367,7 +367,7 @@ test('the page shows the code step while a code is pending', function () {
     app(EmailCodes::class)->issue(($user = $this->createUser())->email, $user, 10);
 
     $this->get('/login/email')->assertOk()->assertSee('code code');
-});
+})->group('livewire');
 
 test('without a code pending nothing is consumed or released', function () {
     $codes = app(EmailCodes::class);

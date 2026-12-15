@@ -68,7 +68,7 @@ test('opening the link only asks to log in', function () {
     $this->get($link)->assertOk()->assertSee('confirm '.$user->email);
 
     $this->assertGuest();
-});
+})->group('livewire');
 
 test('confirming logs the user in once', function () {
     $user = $this->createUser(['email_verified_at' => now()]);
@@ -86,7 +86,7 @@ test('confirming logs the user in once', function () {
 
     opening($link)->assertSet('token', null)->assertHasErrors('identifier');
     $this->assertGuest();
-});
+})->group('livewire');
 
 test('an account nobody has gets the same answer and no mail', function () {
     $status = app(RequestEmailLogin::class)(['identifier' => 'nobody@example.com']);
@@ -129,7 +129,7 @@ test('asking for another link makes the previous one stop working', function () 
 
     $this->get($first)->assertOk()->assertDontSee('confirm '.$user->email);
     $this->get($second)->assertOk()->assertSee('confirm '.$user->email);
-});
+})->group('livewire');
 
 test('the link verifies the email', function () {
     $user = $this->createUser(['email_verified_at' => null]);
@@ -138,7 +138,7 @@ test('the link verifies the email', function () {
     opening($this->linkSentTo($user))->call('confirm');
 
     expect($user->fresh()->email_verified_at)->not->toBeNull();
-});
+})->group('livewire');
 
 test('asking is rate limited', function () {
     $user = $this->createUser();
@@ -301,7 +301,7 @@ test('the livewire page sends the link', function () {
         ->assertRedirect(url('/login/email'));
 
     Notification::assertSentTo($user, EmailLoginNotification::class);
-});
+})->group('livewire');
 
 test('the page is for guests', function () {
     $this->get('/login/email')->assertOk();
