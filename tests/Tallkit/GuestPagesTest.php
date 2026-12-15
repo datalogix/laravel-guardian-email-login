@@ -1,30 +1,39 @@
 <?php
 
-namespace Datalogix\GuardianMagicLink\Tests\Tallkit;
+namespace Datalogix\GuardianEmailLogin\Tests\Tallkit;
 
 use Datalogix\Guardian\Fortress;
-use Datalogix\GuardianMagicLink\MagicLinkPlugin;
-use PHPUnit\Framework\Attributes\Group;
+use Datalogix\Guardian\Guardian;
+use Datalogix\GuardianEmailLogin\EmailLoginPlugin;
 
-#[Group('tallkit')]
-class GuestPagesTest extends TallkitTestCase
-{
-    protected function fortresses(): array
-    {
-        return [Fortress::make()->product()->plugin(MagicLinkPlugin::make())->emailVerification(isRequired: false)->default()];
-    }
+use function Orchestra\Testbench\Pest\defineEnvironment;
 
-    public function test_login_links_to_the_sign_in_link_page(): void
-    {
-        $this->assertRendersInBothLanguages(fn () => $this->get('/login'), ['E-mail me a sign-in link']);
-    }
+defineEnvironment(function () {
+    $this->withFortresses(fn (): array => [Fortress::make()->product()->plugin(EmailLoginPlugin::make())->emailVerification(isRequired: false)->default()]);
+});
 
-    public function test_magic_link(): void
-    {
-        $this->assertRendersInBothLanguages(fn () => $this->get('/login/link'), [
-            'Sign in with a link',
-            'Send sign-in link',
-            'Sign in with password',
-        ]);
-    }
-}
+test('login links to the email login page', function () {
+    $this->assertRendersInBothLanguages(fn () => $this->get('/login'), ['E-mail me a login link']);
+});
+
+test('the email login page', function () {
+    $this->assertRendersInBothLanguages(fn () => $this->get('/login/email'), [
+        'Log in with a link',
+        'Send login link',
+        'Log in with password',
+    ]);
+});
+
+test('the slots are placed like those of the inertia page', function () {
+    Guardian::getCurrentOrDefaultFortress()
+        ->slot('email-login.before', 'before', livewire: fn () => '<p>slot: before</p>')
+        ->slot('email-login.after', 'after', livewire: fn () => '<p>slot: after</p>');
+
+    $this->get('/login/email')->assertOk()->assertSeeInOrder([
+        'Log in with a link',
+        'slot: before',
+        'name="identifier"',
+        'slot: after',
+        'Log in with password',
+    ], false);
+});

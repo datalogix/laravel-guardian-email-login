@@ -1,9 +1,9 @@
 <?php
 
-namespace Datalogix\GuardianMagicLink\Tests\Fixtures;
+namespace Datalogix\GuardianEmailLogin\Tests\Fixtures;
 
-use Datalogix\Guardian\Support\SignIn;
-use Datalogix\GuardianPluginKit\Testing\Fixtures\Steps\AcceptTermsStep;
+use Datalogix\Guardian\Support\Flow\LoginAttempt;
+use Datalogix\Guardian\Testing\Fixtures\Steps\AcceptTermsStep;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -11,12 +11,12 @@ use Illuminate\Validation\ValidationException;
  */
 class RefusingStep extends AcceptTermsStep
 {
-    public function isRequired(SignIn $signIn): bool
+    public function isRequired(LoginAttempt $login): bool
     {
         return true;
     }
 
-    public function start(SignIn $signIn): void
+    public function start(LoginAttempt $login): void
     {
         throw ValidationException::withMessages(['code' => 'Too many codes sent.']);
     }

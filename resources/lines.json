@@ -1,9 +1,19 @@
 [
-    "E-mail me a sign-in link",
-    "Send sign-in link",
-    "Sign in",
-    "Sign in as :email?",
-    "Sign in with a link",
-    "Sign in with password",
-    "We will e-mail you a link that signs you in, no password needed."
+    "E-mail me a login code",
+    "E-mail me a login link",
+    "Enter the 6-digit code we e-mailed you, or open the link in the e-mail.",
+    "Enter the 6-digit code we e-mailed you.",
+    "Enter the code",
+    "Log in",
+    "Log in as :email?",
+    "Log in with a code",
+    "Log in with a link",
+    "Log in with password",
+    "Login code",
+    "Send login code",
+    "Send login link",
+    "Use another login",
+    "We will e-mail you a code that logs you in, no password needed.",
+    "We will e-mail you a link and a code that log you in, no password needed.",
+    "We will e-mail you a link that logs you in, no password needed."
 ]

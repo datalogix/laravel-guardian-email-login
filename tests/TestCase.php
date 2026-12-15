@@ -1,9 +1,9 @@
 <?php
 
-namespace Datalogix\GuardianMagicLink\Tests;
+namespace Datalogix\GuardianEmailLogin\Tests;
 
-use Datalogix\GuardianMagicLink\MagicLinkServiceProvider;
-use Datalogix\GuardianPluginKit\Testing\TestCase as GuardianTestCase;
+use Datalogix\Guardian\Testing\TestCase as GuardianTestCase;
+use Datalogix\GuardianEmailLogin\EmailLoginServiceProvider;
 
 /**
  * Guardian's own test case, with the plugin installed.
@@ -12,15 +12,11 @@ abstract class TestCase extends GuardianTestCase
 {
     protected function getPackageProviders($app): array
     {
-        return [...parent::getPackageProviders($app), MagicLinkServiceProvider::class];
+        return [...parent::getPackageProviders($app), EmailLoginServiceProvider::class];
     }
 
-    protected function getEnvironmentSetUp($app): void
+    protected function fixtureViewPaths(): array
     {
-        if ($this->usesFixtureViews()) {
-            $app['view']->prependNamespace('guardian', __DIR__.'/Fixtures/views/guardian');
-        }
-
-        parent::getEnvironmentSetUp($app);
+        return [__DIR__.'/Fixtures/views/guardian'];
     }
 }
