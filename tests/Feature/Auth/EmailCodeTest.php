@@ -161,6 +161,8 @@ test('the wrong codes of an account are limited whatever the code', function () 
 });
 
 test('the wrong codes are limited alike with or without an account', function () {
+    // The seconds left are compared: a second passing between the two would tell them apart.
+    $this->freezeTime();
     $user = $this->createUser();
     $unknown = 'nobody@example.com';
 
