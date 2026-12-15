@@ -1,4 +1,4 @@
-# Laravel Guardian Email Login
+# Laravel Guardian E-mail Login
 
 > Logging in by e-mail for [Laravel Guardian](https://github.com/datalogix/laravel-guardian): users log in with a link or a code sent by e-mail, instead of the password.
 
@@ -6,7 +6,7 @@
 composer require datalogix/laravel-guardian-email-login
 ```
 
-Installation, options and pages: **[docs](docs/email-login.md)**
+Documentation: **[docs](docs/email-login.md)**
 
 ## Testing
 
