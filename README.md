@@ -6,7 +6,7 @@
 composer require datalogix/laravel-guardian-email-login
 ```
 
-Installation, options and pages: **[docs](https://github.com/datalogix/laravel-guardian/blob/main/docs/plugins/email-login.md)**
+Installation, options and pages: **[docs](docs/email-login.md)**
 
 ## Testing
 
