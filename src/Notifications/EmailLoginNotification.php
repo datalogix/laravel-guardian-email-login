@@ -16,10 +16,10 @@ class EmailLoginNotification extends Notification implements ShouldBeEncrypted, 
      * `url` without the link, `code` without the code: the mode of the fortress says which it sends.
      */
     public function __construct(
-        public readonly ?string $url,
-        public readonly int $minutes,
-        public readonly ?string $code = null,
-        public readonly int $codeMinutes = 10,
+        public ?string $url,
+        public int $minutes,
+        public ?string $code = null,
+        public int $codeMinutes = 10,
     ) {
         $this->locale(app()->getLocale());
         // It expires soon, so it goes where slow jobs don't hold it up.
