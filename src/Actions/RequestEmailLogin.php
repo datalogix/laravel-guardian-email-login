@@ -15,7 +15,6 @@ use Datalogix\GuardianEmailLogin\Support\Auth\EmailCodes;
 use Datalogix\GuardianEmailLogin\Support\Auth\EmailLinks;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Support\Timebox;
 
@@ -113,10 +112,10 @@ class RequestEmailLogin
     {
         $minutes = EmailLoginPlugin::get()->getLinkExpireMinutes();
 
-        return URL::temporarySignedRoute(
-            Guardian::generateRouteName(EmailLoginPlugin::get()->getEmailLoginFeature()->getEndpointName('verify')),
-            now()->addMinutes($minutes),
+        return Guardian::getCurrentOrDefaultFortress()->signedRoute(
+            EmailLoginPlugin::get()->getEmailLoginFeature()->getEndpointName('verify'),
             ['token' => app(EmailLinks::class)->issue($user, $minutes, $pair)],
+            now()->addMinutes($minutes),
         );
     }
 
